@@ -46,3 +46,56 @@ header nav a[aria-current=page]{color:#fff;border-bottom:1px solid #ffaebb;paddi
 /* Full-width impact and illustrated appointment departments */
 .impact-stage{padding-left:0;padding-right:0}.impact-band{width:100%;max-width:none;border-radius:0;border-left:0;border-right:0;padding-left:7%;padding-right:7%;box-shadow:0 24px 55px #15313d20}.department-art{height:165px;margin:-8px 0 22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f4f8f7,#edf4f5);overflow:hidden}.department-art img{height:150px;width:180px;object-fit:contain;transition:transform .25s}.service-card:hover .department-art img{transform:translateY(-4px) rotate(-2deg)}.service-card{position:relative}.service-no{position:absolute;top:25px;left:25px;z-index:1}.service-card h3{margin-top:0}@media(max-width:700px){.impact-stage{padding-left:0;padding-right:0}.impact-band{border-radius:0;padding-left:6%;padding-right:6%}.department-art{height:145px}.department-art img{height:135px}}
 .impact-stage .impact-band{width:100%;max-width:none;margin:0;border-radius:0;border-left:0;border-right:0;padding-left:7%;padding-right:7%}@media(max-width:700px){.impact-stage .impact-band{border-radius:0;padding-left:6%;padding-right:6%}}
+
+/* Medewell service photography and clinical team */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.service-card h3 { margin-top: 1rem; }
+.service-card button { margin-top: auto; }
+.service-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.clinical-team { background: var(--paper); }
+.clinician-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.clinician-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.clinician-card img,
+.clinician-placeholder {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 82px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--pink);
+}
+.clinician-card p { color: var(--red); margin: 0 0 .25rem; font-size: .82rem; }
+.clinician-card h3 { font-size: 1.05rem; line-height: 1.35; margin: 0; }
+.journal-grid button { min-width: 0; border-radius: 14px; overflow: hidden; }
+.journal-grid button img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 920px) {
+  .clinician-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+  .clinician-grid { grid-template-columns: minmax(0, 1fr); }
+}
