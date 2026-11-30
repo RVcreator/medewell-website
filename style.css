@@ -99,3 +99,60 @@ header nav a[aria-current=page]{color:#fff;border-bottom:1px solid #ffaebb;paddi
 @media (max-width: 550px) {
   .clinician-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Hospital photography anchors the main sections. */
+.section {
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+}
+.purpose, .booking, .projects-intro {
+  background-position: center;
+  background-size: cover;
+}
+.purpose {
+  background-image: linear-gradient(105deg, #fffffff7 26%, #f6f8f4ce), url('assets/medewell/courtyard.webp');
+}
+.booking {
+  background-image: linear-gradient(105deg, #edf4f5f7 26%, #edf4f5c9), url('assets/medewell/reception.webp');
+}
+.projects-intro {
+  background-image: linear-gradient(175deg, #f6f8f6bf, #f6f8f6 55%), url('assets/medewell/hospital.webp');
+  background-position: top center;
+  background-size: 100% 32rem;
+  background-repeat: no-repeat;
+}
+.giving, .closing {
+  background-size: cover;
+  background-position: center;
+}
+.giving {
+  background-image: linear-gradient(108deg, #871126f5, #ae1834e0), url('assets/medewell/eye-theatre.webp');
+}
+.closing {
+  background-image: linear-gradient(105deg, #871126ed, #991630de), url('assets/medewell/courtyard.webp');
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+.impact-bottom { justify-content: center; }
+
+@keyframes medewell-rise {
+  from { opacity: .25; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes medewell-photo {
+  from { transform: scale(1.055); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-backdrop { animation: medewell-photo 1.5s ease-out both; }
+  .hero-copy > *, .arrived, .project-card, .service-card, .camp-layout {
+    animation: medewell-rise .55s ease-out both;
+  }
+  .hero-copy > :nth-child(2), .clinician-card:nth-child(3n + 2) { animation-delay: .08s; }
+  .hero-copy > :nth-child(3), .clinician-card:nth-child(3n + 3) { animation-delay: .16s; }
+  .hero-copy > :nth-child(4) { animation-delay: .24s; }
+  .project-card-media img, .journal-grid button img {
+    transition: transform .4s ease;
+  }
+  .project-card:hover .project-card-media img, .journal-grid button:hover img {
+    transform: scale(1.04);
+  }
+}
