@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const camps={weekly:{tag:'WEEKLY EYE CARE',title:'A Friday that can<br><em>make a difference.</em>',image:'medewell/eye-theatre.webp',alt:'Medewell eye operating theatre',label:'MEDEWELL · KIBAHA',body:'Medewell offers free minor and cataract surgery sessions on Tuesdays and Fridays, for patients identified through screening.',extra:'<div class="day-badges"><span>Tuesday</span><span>Friday</span></div>',note:'Confirm the current schedule, eligibility and screening arrangements with reception before travelling.'},outreach:{tag:'WIPAHS & MEDEWELL',title:'Care that travels.<br><em>Beyond the hospital.</em>',image:'camp.png',alt:'WIPAHS eye care programme community photograph',label:'COMMUNITY EYE CARE',body:'WIPAHS and Medewell organise eye camps in Kibaha and remote villages, providing screenings, medication and surgery support to underserved communities.',extra:'',note:'Contact the team for confirmed outreach locations and dates.'},partners:{tag:'PARTNER ARCHIVE · 2023',title:'Working together.<br><em>Reaching Singida.</em>',image:'hospital.jpg',alt:'Medewell facility photograph, illustrating the partner organisation',label:'MEDEWELL HOSPITAL',body:'On 28 October 2023, Mo Dewji Foundation announced a Medewell partnership for a free Singida eye camp planned for 2–4 November 2023, including screening, glasses, medication and surgery.',extra:'',note:''}};
+const camps={weekly:{tag:'WEEKLY EYE CARE',title:'A Friday that can<br><em>make a difference.</em>',image:'medewell/eye-theatre-entrance.webp',alt:'Entrance to the Medewell eye theatre',label:'MEDEWELL · KIBAHA',body:'Medewell offers free minor and cataract surgery sessions on Tuesdays and Fridays, for patients identified through screening.',extra:'<div class="day-badges"><span>Tuesday</span><span>Friday</span></div>',note:'Confirm the current schedule, eligibility and screening arrangements with reception before travelling.'},outreach:{tag:'WIPAHS & MEDEWELL',title:'Care that travels.<br><em>Beyond the hospital.</em>',image:'camp.png',alt:'WIPAHS eye care programme community photograph',label:'COMMUNITY EYE CARE',body:'WIPAHS and Medewell organise eye camps in Kibaha and remote villages, providing screenings, medication and surgery support to underserved communities.',extra:'',note:'Contact the team for confirmed outreach locations and dates.'},partners:{tag:'PARTNER ARCHIVE · 2023',title:'Working together.<br><em>Reaching Singida.</em>',image:'hospital.jpg',alt:'Medewell facility photograph, illustrating the partner organisation',label:'MEDEWELL HOSPITAL',body:'On 28 October 2023, Mo Dewji Foundation announced a Medewell partnership for a free Singida eye camp planned for 2–4 November 2023, including screening, glasses, medication and surgery.',extra:'',note:''}};
 function showCamp(key,focus=false){const c=camps[key];$$('[data-camp]').forEach(b=>{const on=b.dataset.camp===key;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});$('#campPanel').setAttribute('aria-labelledby','tab-'+key);$('#campPanel').innerHTML=`<div class="camp-layout"><div class="camp-image"><img src="assets/${c.image}" alt="${c.alt}"><span>${c.label}</span></div><div class="camp-info"><p class="eyebrow">${c.tag}</p><h3>${c.title}</h3><p>${c.body}</p>${c.extra}<div class="camp-actions"><a class="textlink" href="tel:+255765677599">Call to enquire →</a><a class="textlink" href="#give">Support this work →</a></div>${c.note ? `<p class="camp-disclaimer">${c.note}</p>` : ''}</div></div>`}showCamp('weekly');$$('[data-camp]').forEach((b,i)=>{b.onclick=()=>showCamp(b.dataset.camp);b.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(i+1)%3;if(e.key==='ArrowLeft')next=(i+2)%3;if(next!==undefined){e.preventDefault();showCamp($$('[data-camp]')[next].dataset.camp,true)}}});
 $$('[data-amount]').forEach(b=>b.onclick=()=>{$$('[data-amount]').forEach(x=>x.classList.toggle('active',x===b));$('#giftAmount').setCustomValidity('');if(b.dataset.amount==='other'){$('#giftAmount').value='';$('#giftAmount').focus()}else $('#giftAmount').value=b.dataset.amount});$('#giftAmount').oninput=()=>{$('#giftAmount').setCustomValidity('');$$('[data-amount]').forEach(b=>b.classList.toggle('active',b.dataset.amount===$('#giftAmount').value))};$('#giftPreview').onclick=()=>{const input=$('#giftAmount'),n=Number(input.value);if(!Number.isFinite(n)||n<1){input.setCustomValidity('Enter an amount of at least USD 1.');input.reportValidity();return}$('#giftSummary').textContent=`You are previewing a one-time contribution of USD ${n.toLocaleString()} towards the eye camp and eye surgery programme.`;$('#giftDialog').showModal()};
 const services = [
@@ -8,7 +8,7 @@ const services = [
     "name": "Eye services",
     "tags": "ophthalmology optometry cataract vision",
     "description": "Eye assessments and treatment from the ophthalmology and optometry teams. Medewell also runs free camps for minor eye surgery and cataract surgery.",
-    "image": "medewell/eye-theatre.webp",
+    "image": "medewell/eye-theatre-entrance.webp",
     "schedule": "Call reception on +255 765 677 599 to confirm clinic times and availability."
   },
   {
@@ -24,7 +24,7 @@ const services = [
     "name": "Inpatient care (IPD)",
     "tags": "overnight admission ward",
     "description": "Round-the-clock nursing and clinical care for patients admitted for treatment, surgery or observation.",
-    "image": null,
+    "image": "medewell/inpatient-ward.webp",
     "schedule": "Call reception on +255 765 677 599 to confirm clinic times and availability."
   },
   {
@@ -40,7 +40,7 @@ const services = [
     "name": "Operating theatre",
     "tags": "surgery surgical operation",
     "description": "Facilities for emergency procedures, scheduled operations and day surgery.",
-    "image": "medewell/theatre.webp",
+    "image": "medewell/operating-room.webp",
     "schedule": "Call reception on +255 765 677 599 to confirm clinic times and availability."
   },
   {
@@ -48,7 +48,7 @@ const services = [
     "name": "Pharmacy",
     "tags": "medicine medication",
     "description": "Dispenses medicines to outpatients and supports the hospital wards and operating theatre.",
-    "image": "medewell/pharmacy.webp",
+    "image": "medewell/pharmacy-shelves.webp",
     "schedule": "Call reception on +255 765 677 599 to confirm clinic times and availability."
   },
   {
@@ -108,7 +108,7 @@ function sizeHero(){const offset=$('header').getBoundingClientRect().height+($('
 
 // Publicly documented project collection, with historical events kept distinct.
 const medProjects=[
-{id:'eye-care',category:'eye',number:'01',title:'Charitable eye surgery',tag:'EYE CARE',location:'Kibaha',status:'Weekly programme',image:'medewell/eye-theatre.webp',alt:'Medewell eye operating theatre',summary:'Minor and cataract surgery sessions for patients identified through screening, with sessions on Tuesdays and Fridays.',detail:'Medewell runs a free eye surgery programme for minor and cataract procedures. Patients are identified through screening. Reception can explain the current assessment and attendance arrangements.',note:'Confirm the schedule with reception before travelling.',support:'eye'},
+{id:'eye-care',category:'eye',number:'01',title:'Charitable eye surgery',tag:'EYE CARE',location:'Kibaha',status:'Weekly programme',image:'medewell/eye-theatre-entrance.webp',alt:'Entrance to the Medewell eye theatre',summary:'Minor and cataract surgery sessions for patients identified through screening, with sessions on Tuesdays and Fridays.',detail:'Medewell runs a free eye surgery programme for minor and cataract procedures. Patients are identified through screening. Reception can explain the current assessment and attendance arrangements.',note:'Confirm the schedule with reception before travelling.',support:'eye'},
 {id:'outreach',category:'eye',number:'02',title:'Community eye-care outreach',tag:'OUTREACH & PARTNERSHIP',location:'Kibaha & remote villages',status:'Community programme',image:'camp.png',alt:'People pictured in WIPAHS’s community eye-care programme',summary:'A WIPAHS–Medewell partnership bringing screening, medication and surgery support closer to underserved communities.',detail:'WIPAHS and Medewell organise eye camps in Kibaha and remote villages. The programme connects people with screening, medication and appropriate surgical care.',note:'Call to ask about upcoming dates and locations.',support:'eye'},
 {id:'maternal-care',category:'maternal',number:'03',title:'Subsidised maternity care',tag:'MATERNAL HEALTH',location:'Medewell, Kibaha',status:'Charitable service',image:'mother.png',alt:'A healthcare worker with a mother and baby pictured on Medewell’s website',summary:'Supporting access to delivery services through the subsidised care described by Medewell.',detail:'Medewell offers subsidised delivery services. Families and prospective partners can contact the hospital to discuss the current service and support arrangements.',note:'Contact reception about eligibility and fees.',support:'contact'},
 {id:'singida',category:'archive',number:'04',title:'Singida partner eye camp',tag:'PARTNER ARCHIVE / 2023',location:'Singida',status:'Historical announcement',image:'hospital.jpg',alt:'Medewell hospital buildings illustrating the partner organisation',summary:'Mo Dewji Foundation’s 2023 announcement of a free eye camp with Medewell, planned for 2–4 November in Singida.',detail:'On 28 October 2023, Mo Dewji Foundation announced a Medewell partnership for a free Singida eye camp planned for 2–4 November 2023. The announcement described screening, glasses, medication and surgical care.',note:'',support:'eye'},

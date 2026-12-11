@@ -109,7 +109,7 @@ header nav a[aria-current=page]{color:#fff;border-bottom:1px solid #ffaebb;paddi
   background-size: cover;
 }
 .purpose {
-  background-image: linear-gradient(105deg, #fffffff7 26%, #f6f8f4ce), url('assets/medewell/courtyard.webp');
+  background-image: linear-gradient(105deg, #fffffff7 26%, #f6f8f4ce), url('assets/medewell/hospital-courtyard.webp');
 }
 .booking {
   background-image: linear-gradient(105deg, #edf4f5f7 26%, #edf4f5c9), url('assets/medewell/reception.webp');
@@ -128,7 +128,7 @@ header nav a[aria-current=page]{color:#fff;border-bottom:1px solid #ffaebb;paddi
   background-image: linear-gradient(108deg, #871126f5, #ae1834e0), url('assets/medewell/eye-theatre.webp');
 }
 .closing {
-  background-image: linear-gradient(105deg, #871126ed, #991630de), url('assets/medewell/courtyard.webp');
+  background-image: linear-gradient(105deg, #871126ed, #991630de), url('assets/medewell/hospital-courtyard.webp');
   padding-block: clamp(2.75rem, 5vw, 4.5rem);
 }
 .impact-bottom { justify-content: center; }
