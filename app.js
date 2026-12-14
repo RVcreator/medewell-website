@@ -29,7 +29,7 @@ const services = [
     "name": "Maternity and child health",
     "tags": "rch gyn antenatal pregnancy delivery reproductive child",
     "description": "Gynaecology consultations, antenatal and postnatal care, family planning, maternity services and consultations for children under five.",
-    "image": null
+    "image": "medewell/maternity-team.webp"
   },
   {
     "id": "surgery",
@@ -64,7 +64,7 @@ const services = [
     "name": "Paediatrics",
     "tags": "children pediatric child",
     "description": "Paediatric consultations for children. Contact reception for clinic times.",
-    "image": null
+    "image": "medewell/paediatric-camp.webp"
   },
   {
     "id": "ent",
@@ -78,7 +78,7 @@ const services = [
     "name": "Urology",
     "tags": "urinary specialist",
     "description": "Specialist consultations for urinary and related concerns.",
-    "image": null
+    "image": "medewell/david-mgaya.webp"
   }
 ];
 function renderServices() {
