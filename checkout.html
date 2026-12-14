@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donation checkout | Medewell Hospital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="giving.css">
+</head>
+<body class="giving-page">
+<header class="giving-header">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Medewell Hospital"></a>
+  <div class="giving-nav" aria-label="Donation navigation">
+    <a href="index.html">Home</a><a href="how-to-donate.html">How to donate</a>
+    <a class="button red small" href="checkout.html">Donate</a>
+  </div>
+</header>
+<main class="giving-shell">
+<section class="giving-intro">
+  <img src="assets/medewell/hospital.webp" alt="Exterior of Medewell Hospital in Kibaha">
+  <div><p class="eyebrow">CHARITABLE HEALTHCARE IN KIBAHA</p>
+  <h1>Give to Medewell Hospital.</h1>
+  <p>Help more people access outpatient and inpatient care, maternity and child health, diagnostics, surgery, and eye services.</p>
+  <a class="textlink" href="how-to-donate.html">See how to donate →</a></div>
+</section>
+<section class="giving-panel" aria-labelledby="donation-heading">
+  <form id="donation-form">
+    <h2 id="donation-heading">Choose your donation</h2>
+    <label for="currency">Currency</label>
+    <select id="currency"><option value="TZS">TZS · Tanzanian shillings</option><option value="USD">USD · US dollars</option></select>
+    <div class="giving-presets" id="presets" role="group" aria-label="Suggested amounts"></div>
+    <label for="amount">Donation amount</label>
+    <input id="amount" type="number" inputmode="decimal" min="1" step="1" required placeholder="Enter an amount">
+    <button type="submit" class="button red">Review donation →</button>
+  </form>
+  <div id="review" hidden>
+    <h2 id="review-heading" tabindex="-1">Review your donation</h2>
+    <dl class="giving-summary"><dt>Designation</dt><dd>Medewell Hospital · General support</dd><dt>Contribution</dt><dd id="review-amount"></dd></dl>
+    <p>Contact WIPAHS to confirm payment instructions for your gift to Medewell Hospital.</p>
+    <a id="contact-wipahs" class="button red" href="https://wa.me/255683786313" target="_blank" rel="noopener">Contact WIPAHS on WhatsApp →</a>
+    <button id="edit" class="giving-edit" type="button">Edit donation</button>
+  </div>
+</section>
+</main>
+<script src="giving.js"></script>
+</body>
+</html>
