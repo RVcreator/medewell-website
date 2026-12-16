@@ -6,22 +6,83 @@
 <title>How to donate | Medewell Hospital</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="giving.css">
+<style>
+.how-to-give .giving-header {
+  align-items: center;
+  background: #17323d;
+  color: #fff;
+  border-bottom: 1px solid #ffffff24;
+}
+.how-to-give .giving-header .giving-nav {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  width: auto;
+  padding: 0;
+  gap: clamp(.65rem, 2vw, 1.25rem);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.how-to-give .giving-nav a { padding-block: .55rem; }
+.how-to-give .giving-nav .button { padding-inline: .9rem; }
+.how-to-give .giving-nav a[aria-current="page"] { border-bottom: 2px solid #ffaebb; }
+.how-to-give .giving-shell { align-items: stretch; }
+.how-to-give .giving-intro {
+  display: flex;
+  flex-direction: column;
+  background: #79152b;
+  color: #fff;
+}
+.how-to-give .giving-intro > div { margin-block: auto; }
+.how-to-give .giving-intro h1 em { color: #ffd2d7; }
+.how-to-give .giving-intro .eyebrow { margin-bottom: .6rem; }
+.how-to-give .giving-intro .button { background: #fff; color: #a31329; }
+.how-to-give .giving-panel h2, .how-to-give .giving-steps h3 { color: #aa142a; }
+.how-to-give .giving-steps { padding: 0; counter-reset: gift-step; }
+.how-to-give .giving-steps li {
+  counter-increment: gift-step;
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+  background: var(--pink);
+  border-radius: .75rem;
+  padding: 1rem;
+}
+.how-to-give .giving-steps li::before {
+  content: counter(gift-step);
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #fff;
+  background: #aa142a;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.how-to-give .giving-steps h3 { margin-bottom: .3rem; font-size: clamp(1.2rem, 2vw, 1.55rem); }
+.how-to-give .giving-panel .textlink { color: #aa142a; }
+</style>
 </head>
-<body class="giving-page">
+<body class="giving-page how-to-give">
 <header class="giving-header">
   <a class="brand" href="index.html"><img src="assets/logo.png" alt="Medewell Hospital"></a>
-  <div class="giving-nav" aria-label="Donation navigation">
-    <a href="index.html">Home</a><a href="how-to-donate.html">How to donate</a>
+  <nav class="giving-nav" aria-label="Donation navigation">
+    <a href="index.html">Home</a><a href="how-to-donate.html" aria-current="page">How to donate</a>
     <a class="button red small" href="checkout.html">Donate</a>
-  </div>
+  </nav>
 </header>
 <main class="giving-shell">
 <section class="giving-intro">
   <img src="assets/medewell/hospital-courtyard.webp" alt="Medewell Hospital courtyard">
   <div><p class="eyebrow">SUPPORT MEDEWELL HOSPITAL</p>
-  <h1>How to donate.</h1>
+  <h1>How to <em>donate.</em></h1>
   <p>Support charitable healthcare across Medewell Hospital in Kibaha.</p>
-  <a class="button red" href="checkout.html">Start your donation →</a></div>
+  <a class="button red" href="checkout.html">Donate now →</a></div>
 </section>
 <section class="giving-panel" aria-labelledby="steps-title">
   <h2 id="steps-title">Three steps to give</h2>
