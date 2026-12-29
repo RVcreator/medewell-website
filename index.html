@@ -26,9 +26,31 @@
 
 .hospital-highlights { background: var(--paper); }
 .highlight-grid, .care-spotlight-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.highlight-card { background: white; border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; }
-.highlight-card img { width: 100%; aspect-ratio: 2.3 / 1; object-fit: cover; }
-.highlight-card > div, .care-spotlight-grid { gap: clamp(1.15rem, 2.6vw, 2rem); }
+.hospital-highlights .section-head { margin-bottom: clamp(1.35rem, 3vw, 2.25rem); }
+.highlight-grid { gap: clamp(1.25rem, 3vw, 2.25rem); }
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  overflow: hidden;
+}
+.highlight-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+.highlight-card__body > p,
+.highlight-card__body > h3 { margin: 0; }
+.highlight-card__body > p:not(.eyebrow) { max-width: 58ch; }
+.highlight-card .highlight-card__body > .link-button { margin-top: auto; }
+.highlight-card__body > p:not(.eyebrow) { padding-bottom: .45rem; }
+.highlight-card img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 35%; }
+.care-spotlight-grid { gap: clamp(1.15rem, 2.6vw, 2rem); }
 .care-spotlight-grid article {
   display: flex;
   flex-direction: column;
@@ -55,11 +77,11 @@
   <div class="highlight-grid">
     <article class="highlight-card">
       <img src="assets/medewell/paediatric-camp.webp" alt="A Medewell staff member preparing supplies at the paediatric camp" loading="lazy">
-      <div><p class="eyebrow">PAST EVENT</p><h3>Paediatric camp</h3><p>Medewell held a camp dedicated to children’s health as part of its community outreach.</p><a class="link-button" href="#projects/paediatric-camp" aria-label="Read about the Paediatric camp">Read more <span aria-hidden="true">→</span></a></div>
+      <div class="highlight-card__body"><p class="eyebrow">PAST EVENT</p><h3>Paediatric camp</h3><p>Medewell held a camp dedicated to children’s health as part of its community outreach.</p><a class="link-button" href="#projects/paediatric-camp" aria-label="Read about the Paediatric camp">Read more <span aria-hidden="true">→</span></a></div>
     </article>
     <article class="highlight-card">
       <img src="assets/medewell/hospital.webp" alt="Medewell Hospital in Kibaha" loading="lazy">
-      <div><p class="eyebrow">PAST EVENT</p><h3>Gynaecology camp</h3><p>The hospital also held a gynaecology camp focused on women’s health.</p><a class="link-button" href="#projects/gynaecology-camp" aria-label="Read about the Gynaecology camp">Read more <span aria-hidden="true">→</span></a></div>
+      <div class="highlight-card__body"><p class="eyebrow">PAST EVENT</p><h3>Gynaecology camp</h3><p>The hospital also held a gynaecology camp focused on women’s health.</p><a class="link-button" href="#projects/gynaecology-camp" aria-label="Read about the Gynaecology camp">Read more <span aria-hidden="true">→</span></a></div>
     </article>
   </div>
 </section>
