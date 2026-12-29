@@ -25,9 +25,9 @@ const services = [
   },
   {
     "id": "maternity",
-    "name": "Maternity and child health",
+    "name": "Mother and Child Care",
     "tags": "rch gyn antenatal pregnancy delivery reproductive child",
-    "description": "Gynaecology consultations, antenatal and postnatal care, family planning, maternity services and consultations for children under five.",
+    "description": "Gynaecology consultations, antenatal and postnatal care, family planning, childbirth care and consultations for children under five.",
     "image": "mother.png"
   },
   {
@@ -87,12 +87,47 @@ function renderServices() {
   $('#serviceGrid').innerHTML = matches.map(service => `<article class="service-card">
     ${service.image ? `<img class="service-photo" src="assets/${service.image}" alt="" loading="lazy">` : ''}
     ${service.imageCaption ? `<small>${service.imageCaption}</small>` : ''}
-    <h3>${service.name}</h3><p>${service.description}</p>
+    <h3><a href="#service-${service.id}">${service.name} <span aria-hidden="true">→</span></a></h3><p>${service.description}</p>
   </article>`).join('');
   $('#serviceEmpty').hidden = matches.length > 0;
 }
 $('#serviceSearch').oninput = renderServices;
 renderServices();
+
+const serviceDetails = {
+  "eye": "The ophthalmology and optometry teams assess vision and eye health. Medewell also runs free camps for minor eye procedures and cataract surgery. Patients are identified through screening. Contact the hospital for current session details.",
+  "general": "Outpatient care brings together medical consultations, nursing support, diagnostic testing and minor treatments that do not require an overnight stay. The team can advise if you need further tests, specialist care or admission.",
+  "inpatient": "Patients who need ongoing treatment or observation can be admitted for round-the-clock nursing and clinical care. This includes patients recovering after surgery or needing closer monitoring.",
+  "maternity": "The team supports women and families before, during and after childbirth. Services include gynaecology consultations, antenatal and postnatal clinics, labour and delivery care, family planning and consultations for children under five.",
+  "surgery": "The operating theatre supports emergency operations, scheduled procedures and day surgery. The hospital can advise on the surgical consultation and what to expect before and after a procedure.",
+  "pharmacy": "The pharmacy dispenses medicines for outpatients and supplies the hospital wards and operating theatre. Contact the hospital to ask about a prescription or medicine availability.",
+  "radiology": "X-ray and ultrasound help the clinical team investigate symptoms and plan medical or surgical treatment. Ask the hospital which imaging service is appropriate for your referral.",
+  "lab": "The on-site laboratory tests samples such as blood, urine and stool. Results help the clinical team investigate illness, monitor organ function and guide treatment. Contact the hospital to ask which tests are available and whether you need to prepare beforehand.",
+  "paediatrics": "Medewell offers consultations for children, including under-five care through its reproductive and child health services. Contact the hospital for clinic times and information about paediatric outreach.",
+  "ent": "Specialist consultations are available for ear, nose and throat concerns. Contact reception to confirm when the ENT clinic is running and what to bring to your consultation.",
+  "urology": "Urology provides specialist consultations for urinary concerns. Contact reception to confirm clinic times and any referral requirements.",
+  "blood": "If you would like to give blood, contact Medewell Hospital to ask about planned donation drives, where to go and what to bring. The hospital team can advise on eligibility and the arrangements for the next drive."
+};
+const serviceDialog = $('#serviceDialog');
+
+function syncServiceDetails() {
+  const hash = location.hash;
+  const serviceId = hash.startsWith('#service-') ? hash.slice(9) : '';
+  const service = services.find(item => item.id === serviceId);
+  if (!service && serviceId !== 'blood') {
+    if (serviceDialog.open) serviceDialog.close();
+    return;
+  }
+  $('#service-detail-title').textContent = service ? service.name : 'Blood donations';
+  $('#service-detail-copy').textContent = serviceDetails[serviceId];
+  if (!serviceDialog.open) serviceDialog.showModal();
+}
+
+window.addEventListener('hashchange', syncServiceDetails);
+serviceDialog.addEventListener('close', () => {
+  if (location.hash.startsWith('#service-')) location.hash = 'services';
+});
+syncServiceDetails();
 
 $$('[data-photo]').forEach(b=>b.onclick=()=>{$('#photoLarge').src='assets/'+b.dataset.photo;$('#photoLarge').alt=b.dataset.caption;$('#photoCaption').textContent=b.dataset.caption;$('#photoDialog').showModal()});$$('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));$('.menu').onclick=()=>{const open=$('nav').classList.toggle('open');$('.menu').setAttribute('aria-expanded',String(open))};$$('nav a').forEach(a=>a.onclick=()=>{$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false')});
 
@@ -124,7 +159,7 @@ const medProjects=[
 ];
 let projectFilter='all';function renderProjects(filter='all'){projectFilter=filter;const list=medProjects.filter(p=>filter==='all'||p.category===filter);$('#projectCount').textContent=list.length + ' projects and programmes';$$('[data-project-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.projectFilter===filter)));$('#projectsGrid').innerHTML=list.map((p,i)=>`<article class="project-card ${i===0&&filter==='all'?'featured':''}"><div class="project-card-media"><img src="assets/${p.image}" alt="${p.alt}" loading="lazy"><span class="project-status ${p.category==='archive'?'archive':''}">${p.status}</span></div><div class="project-card-body"><div class="project-meta"><span>${p.tag}</span></div><h2>${p.title}</h2><p>${p.summary}</p><div class="project-card-footer"><button data-project-open="${p.id}">Explore project →</button>${p.support==='eye'?'<a href="#give">Donate →</a>':'<a href="mailto:info@medewell.or.tz">Discuss supporting care →</a>'}</div></div></article>`).join('');$$('[data-project-open]').forEach(b=>b.onclick=()=>location.hash='projects/'+b.dataset.projectOpen)}renderProjects();$$('[data-project-filter]').forEach(b=>b.onclick=()=>renderProjects(b.dataset.projectFilter));
 function openProject(id){const p=medProjects.find(x=>x.id===id);if(!p)return;$('#projectDetail').innerHTML=`<img class="project-detail-photo" src="assets/${p.image}" alt="${p.alt}"><div class="project-detail-body"><p class="eyebrow">${p.tag}</p><h2>${p.title}</h2><p>${p.detail}</p><div class="project-detail-facts"><span><small>LOCATION</small>${p.location}</span><span><small>STATUS</small>${p.status}</span></div>${p.note ? `<p>${p.note}</p>` : ''}<div class="project-detail-actions">${p.support==='eye'?'<a class="button red" href="#give">Donate to Medewell Hospital →</a>':'<a class="button red" href="mailto:info@medewell.or.tz">Contact Medewell →</a>'}</div></div>`;if(!$('#projectDialog').open)$('#projectDialog').showModal()}
-function medRoute(){const hash=location.hash,project=hash==='#projects'||hash.startsWith('#projects/');$('#home').hidden=project;$('#projectsPage').hidden=!project;$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');if(project){if(hash.startsWith('#projects/'))openProject(hash.split('/')[1]);else if($('#projectDialog').open)$('#projectDialog').close();if(!hash.startsWith('#projects/'))window.scrollTo({top:0,behavior:'instant'});}else{if($('#projectDialog').open)$('#projectDialog').close();if(hash&&hash!=='#home'){const target=document.querySelector(hash);if(target)setTimeout(()=>target.scrollIntoView({behavior:'instant',block:'start'}),0)}else if(hash==='#home')window.scrollTo({top:0,behavior:'instant'});}document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#projects'&&project)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}$('#projectDialog .close').onclick=()=>{if(location.hash.startsWith('#projects/'))location.hash='projects';else $('#projectDialog').close()};$('#projectDialog').addEventListener('cancel',()=>{if(location.hash.startsWith('#projects/'))location.hash='projects'});window.addEventListener('hashchange',medRoute);medRoute();
+function medRoute(){const hash=location.hash,project=hash==='#projects'||hash.startsWith('#projects/');$('#home').hidden=project;$('#projectsPage').hidden=!project;$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');if(project){if(hash.startsWith('#projects/'))openProject(hash.split('/')[1]);else if($('#projectDialog').open)$('#projectDialog').close();if(!hash.startsWith('#projects/'))window.scrollTo({top:0,behavior:'instant'});}else{if($('#projectDialog').open)$('#projectDialog').close();if(hash&&hash!=='#home'){const target=document.getElementById(hash.slice(1));if(target)setTimeout(()=>target.scrollIntoView({behavior:'instant',block:'start'}),0)}else if(hash==='#home')window.scrollTo({top:0,behavior:'instant'});}document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#projects'&&project)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}$('#projectDialog .close').onclick=()=>{if(location.hash.startsWith('#projects/'))location.hash='projects';else $('#projectDialog').close()};$('#projectDialog').addEventListener('cancel',()=>{if(location.hash.startsWith('#projects/'))location.hash='projects'});window.addEventListener('hashchange',medRoute);medRoute();
 $('#projectDialog').addEventListener('close',()=>{if(location.hash.startsWith('#projects/'))location.hash='projects'});
 
 
