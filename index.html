@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medewell | Care that reaches further</title><meta name="description" content="Medewell charitable healthcare: support eye care and community healthcare programmes in Kibaha."><link rel="stylesheet" href="style.css?v=donation-focus"><style>.section-donate{grid-column:1/-1;margin-block-start:1.5rem}.impact-band .section-donate{text-align:center;margin-block-start:1rem}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medewell | Care that reaches further</title><meta name="description" content="Medewell charitable healthcare: support eye care and community healthcare programmes in Kibaha."><link rel="stylesheet" href="style.css?v=care-card-buttons"><style>.section-donate{grid-column:1/-1;margin-block-start:1.5rem}.impact-band .section-donate{text-align:center;margin-block-start:1rem}
 #give {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   align-items: center;
@@ -28,14 +28,24 @@
 .highlight-grid, .care-spotlight-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .highlight-card { background: white; border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; }
 .highlight-card img { width: 100%; aspect-ratio: 2.3 / 1; object-fit: cover; }
-.highlight-card > div, .care-spotlight-grid article { padding: clamp(1rem, 3vw, 1.65rem); }
+.highlight-card > div, .care-spotlight-grid { gap: clamp(1.15rem, 2.6vw, 2rem); }
+.care-spotlight-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.care-spotlight-grid article .link-button { margin-top: auto; }
+.care-spotlight-grid article p { margin-bottom: 1.25rem; }
+.care-spotlights .section-head { margin-bottom: 1.75rem; }
 .highlight-card h3, .care-spotlight-grid h3 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); margin-bottom: .65rem; }
 .highlight-card .eyebrow { color: #a31329; margin-bottom: .55rem; }
 .highlight-card p:last-child, .care-spotlight-grid p { margin: 0; }
 .care-spotlight-grid article { background: var(--pink); border-radius: .75rem; border-block-start: 3px solid var(--red); }
-.highlight-card h3 a, .care-spotlight-grid h3 a, .service-card h3 a { text-decoration: underline; text-underline-offset: .18em; }
 #serviceDialog p { margin-block: 1rem; }
-@media (min-width: 1050px) { .care-spotlight-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .highlight-grid, .care-spotlight-grid { grid-template-columns: 1fr; } }
 </style></head><body>
 <header><a href="#home" class="brand"><img src="assets/logo.png" alt="Medewell"><span>CHARITABLE HEALTHCARE</span></a><nav aria-label="Main navigation"><a href="#purpose">Our purpose</a><a href="#highlights">Highlights</a><a href="#projects">Projects</a><a href="#services">Hospital services</a><a href="#clinical-team">Clinical team</a><a href="how-to-donate.html">How to donate</a><a class="button red small" href="#give">Donate <span>→</span></a></nav><button class="menu" aria-label="Open menu" aria-expanded="false">☰</button></header>
@@ -45,23 +55,21 @@
   <div class="highlight-grid">
     <article class="highlight-card">
       <img src="assets/medewell/paediatric-camp.webp" alt="A Medewell staff member preparing supplies at the paediatric camp" loading="lazy">
-      <div><p class="eyebrow">PAST EVENT</p><h3><a href="#projects/paediatric-camp">Paediatric camp →</a></h3>
-      <p>Medewell held a camp dedicated to children’s health as part of its community outreach.</p></div>
+      <div><p class="eyebrow">PAST EVENT</p><h3>Paediatric camp</h3><p>Medewell held a camp dedicated to children’s health as part of its community outreach.</p><a class="link-button" href="#projects/paediatric-camp" aria-label="Read about the Paediatric camp">Read more <span aria-hidden="true">→</span></a></div>
     </article>
     <article class="highlight-card">
       <img src="assets/medewell/hospital.webp" alt="Medewell Hospital in Kibaha" loading="lazy">
-      <div><p class="eyebrow">PAST EVENT</p><h3><a href="#projects/gynaecology-camp">Gynaecology camp →</a></h3>
-      <p>The hospital also held a gynaecology camp focused on women’s health.</p></div>
+      <div><p class="eyebrow">PAST EVENT</p><h3>Gynaecology camp</h3><p>The hospital also held a gynaecology camp focused on women’s health.</p><a class="link-button" href="#projects/gynaecology-camp" aria-label="Read about the Gynaecology camp">Read more <span aria-hidden="true">→</span></a></div>
     </article>
   </div>
 </section>
 <section class="section care-spotlights" aria-labelledby="care-spotlight-title">
   <div class="section-head"><h2 id="care-spotlight-title">Care at Medewell</h2></div>
   <div class="care-spotlight-grid">
-    <article><h3><a href="#service-blood">Blood donations →</a></h3><p>Interested in giving blood? Ask the hospital team about upcoming drives and how to take part.</p></article>
-    <article><h3><a href="#service-maternity">Mother and Child Care →</a></h3><p>Care through pregnancy, childbirth and the early years, with family planning and children’s clinics.</p></article>
-    <article><h3><a href="#service-lab">Laboratory facilities →</a></h3><p>On-site sample testing helps clinicians make diagnoses, monitor conditions and plan treatment.</p></article>
-    <article><h3><a href="#service-eye">Eye care →</a></h3><p>Eye assessments, treatment and community outreach, including free surgery camps for eligible patients.</p></article>
+    <article><h3>Blood donations</h3><p>Interested in giving blood? Ask the hospital team about upcoming drives and how to take part.</p><a class="link-button" href="#service-blood" aria-label="Learn more about Blood donations">Learn more <span aria-hidden="true">→</span></a></article>
+    <article><h3>Mother and Child Care</h3><p>Care through pregnancy, childbirth and the early years, with family planning and children’s clinics.</p><a class="link-button" href="#service-maternity" aria-label="Learn more about Mother and Child Care">Learn more <span aria-hidden="true">→</span></a></article>
+    <article><h3>Laboratory facilities</h3><p>On-site sample testing helps clinicians make diagnoses, monitor conditions and plan treatment.</p><a class="link-button" href="#service-lab" aria-label="Learn more about Laboratory facilities">Learn more <span aria-hidden="true">→</span></a></article>
+    <article><h3>Eye care</h3><p>Eye assessments, treatment and community outreach, including free surgery camps for eligible patients.</p><a class="link-button" href="#service-eye" aria-label="Learn more about Eye care">Learn more <span aria-hidden="true">→</span></a></article>
   </div>
 </section>
 <div class="impact-stage"><div class="impact-stage-photo" aria-hidden="true"></div><section id="impact" class="impact-band" aria-labelledby="impactHeading"><div class="impact-top"><div><p class="eyebrow">YOUR SUPPORT. A WIDER REACH.</p><h2 id="impactHeading">Care, in numbers.</h2></div></div><div id="impactMetrics" class="impact-metrics"><article class="impact-metric"><strong>12,347+</strong><h3>Eye patients</h3></article><article class="impact-metric"><strong>67,623+</strong><h3>Patients treated</h3></article><article class="impact-metric"><strong>200</strong><h3>WIPAHS programme surgeries per month</h3></article></div><div class="impact-bottom"><div class="impact-pages" aria-label="Statistics pages"><button data-impact-page="0" aria-label="Show care delivered statistics" aria-pressed="true"></button><button data-impact-page="1" aria-label="Show community programme statistics" aria-pressed="false"></button></div></div><div class="section-donate"><a class="button white" href="#give">Donate <span aria-hidden="true">→</span></a></div></section></div>
@@ -90,4 +98,4 @@
 
 <dialog id="serviceDialog" aria-labelledby="service-detail-title"><button class="close" aria-label="Close service details">×</button><div class="project-detail-body"><h2 id="service-detail-title"></h2><p id="service-detail-copy"></p><a class="textlink" href="tel:+255765677599">Contact the hospital →</a></div></dialog>
 <dialog id="photoDialog"><button class="close" aria-label="Close photograph">×</button><img id="photoLarge" alt=""><p id="photoCaption"></p></dialog>
-<dialog id="projectDialog"><button class="close" aria-label="Close project details">×</button><div id="projectDetail"></div></dialog><script src="app.js?v=hospital-highlights"></script></body></html>
+<dialog id="projectDialog"><button class="close" aria-label="Close project details">×</button><div id="projectDetail"></div></dialog><script src="app.js?v=care-card-buttons"></script></body></html>

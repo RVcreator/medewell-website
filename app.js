@@ -87,7 +87,8 @@ function renderServices() {
   $('#serviceGrid').innerHTML = matches.map(service => `<article class="service-card">
     ${service.image ? `<img class="service-photo" src="assets/${service.image}" alt="" loading="lazy">` : ''}
     ${service.imageCaption ? `<small>${service.imageCaption}</small>` : ''}
-    <h3><a href="#service-${service.id}">${service.name} <span aria-hidden="true">→</span></a></h3><p>${service.description}</p>
+    <h3>${service.name}</h3><p>${service.description}</p>
+    <a class="link-button" href="#service-${service.id}" aria-label="Learn more about ${service.name}">Learn more <span aria-hidden="true">→</span></a>
   </article>`).join('');
   $('#serviceEmpty').hidden = matches.length > 0;
 }
